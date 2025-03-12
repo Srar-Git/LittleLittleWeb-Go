@@ -1,6 +1,7 @@
 package main
 
 import (
+	"LittleLittleWeb/api/middleware"
 	"LittleLittleWeb/common/config"
 	"LittleLittleWeb/database"
 	"github.com/gin-gonic/gin"
@@ -29,6 +30,8 @@ func main() {
 		}
 		c.JSON(201, article)
 	})
+
+	router.POST("/login", middleware.Login)
 
 	// 2. 获取所有文章 - GET /articles
 	router.GET("/articles", func(c *gin.Context) {
@@ -82,6 +85,8 @@ func main() {
 		}
 		c.JSON(200, gin.H{"message": "Article deleted successfully"})
 	})
+
+	router.Use(middleware.Authentication())
 
 	// 启动服务，监听 8080 端口
 	if err := router.Run(":8080"); err != nil {
