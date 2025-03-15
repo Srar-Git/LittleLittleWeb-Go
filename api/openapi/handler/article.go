@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"LittleLittleWeb/api"
 	"LittleLittleWeb/api/base"
 	"LittleLittleWeb/api/openapi/arg"
 	"LittleLittleWeb/service"
@@ -12,10 +13,14 @@ type ArticleHandler struct {
 	service *service.ArticleService
 }
 
-func (h *ArticleHandler) HTTPRegister(rg *gin.RouterGroup) {
-	h.service = service.NewArticleService()
-	rg.POST("/article", h.CreateArticle)
-
+func NewArticleHandler() *ArticleHandler {
+	return &ArticleHandler{
+		BasicHandler: base.BasicHandler{},
+		service:      service.NewArticleService(),
+	}
+}
+func (h *ArticleHandler) RegisterRoute(router *api.ApiRouter) {
+	router.POST("/article", h.CreateArticle)
 }
 func (h *ArticleHandler) CreateArticle(ctx *gin.Context) {
 	req := &arg.ArticleRequest{}

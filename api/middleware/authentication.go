@@ -12,6 +12,7 @@ var secretKey = []byte("!@#$qwer")
 
 func Authentication() gin.HandlerFunc {
 	return func(c *gin.Context) {
+		//log.Println("c.Request.Method", c.Request.Method)
 		//rsp := &base.ResponseData{
 		//	ErrorCode:    "",
 		//	ErrorMessage: "",
@@ -21,9 +22,11 @@ func Authentication() gin.HandlerFunc {
 		tokenString, err := c.Cookie("jwt_token")
 		if err != nil {
 			c.JSON(http.StatusUnauthorized, gin.H{"message": "未登录"})
-			c.Abort()
+			c.Set("logged", false)
+			c.Next()
 			return
 		}
+
 		// 解析 JWT
 		claims := jwt.MapClaims{}
 		token, err := jwt.ParseWithClaims(tokenString, &claims, func(token *jwt.Token) (interface{}, error) {
@@ -36,6 +39,7 @@ func Authentication() gin.HandlerFunc {
 		}
 		// 将用户名存入上下文
 		c.Set("username", claims["username"])
+		c.Set("logged", true)
 		c.Next()
 	}
 }

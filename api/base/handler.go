@@ -85,14 +85,6 @@ func (h *BasicHandler) Response(c *gin.Context, data interface{}, e error) {
 	//c.String(http.StatusOK, string(jsonRsp))
 }
 
-/*
-func (h *BasicHandler) Abort(c *gin.Context, ae *common.APIError, data interface{}) {
-	rsp := h.ResponseHandle(c, data, ae)
-
-	c.AbortWithStatusJSON(200, rsp)
-}
-*/
-
 func ParseCustomURL(u *url.URL) map[string]interface{} {
 	values := u.Query()
 	customValues := make(map[string]interface{})

@@ -13,6 +13,9 @@ import (
 var globalGin *gin.Engine
 var openApi *ApiRouter
 
+type Handler interface {
+	RegisterRoute(router *ApiRouter)
+}
 type ApiRouter struct {
 	*gin.RouterGroup
 	rpcHandlers map[string]gin.HandlerFunc
@@ -51,6 +54,12 @@ func (r *ApiRouter) DELETE(relativePath string, handlers ...gin.HandlerFunc) gin
 	return r.RouterGroup.DELETE(relativePath, handlers...)
 }
 
+func (r *ApiRouter) RegisterHandlers(handlers ...Handler) {
+	for _, h := range handlers {
+		h.RegisterRoute(r)
+	}
+}
+
 type ApiPrefix struct {
 	OpenAPIPrefix  string
 	InnerAPIPrefix string
@@ -65,16 +74,6 @@ func InitApi(prefix ApiPrefix, middlewares ...gin.HandlerFunc) {
 		if len(middlewares) != 0 {
 			globalGin.Use(middlewares...)
 		}
-		//} else {
-		//	globalGin.Use(
-		//		middleware.Context(UseVolcStyleApi),
-		//		middleware.BasicAuth(),
-		//		middleware.Profiler(),
-		//		middleware.Metrics(),
-		//		middleware.Logging(),
-		//		middleware.Recover(),
-		//	)
-		//}
 		openApi = NewApiRouter(globalGin.Group(prefix.OpenAPIPrefix))
 		if v, ok := binding.Validator.Engine().(*validator.Validate); ok {
 			v.RegisterTagNameFunc(func(fld reflect.StructField) string {
@@ -87,4 +86,8 @@ func InitApi(prefix ApiPrefix, middlewares ...gin.HandlerFunc) {
 			//validator2.InitCustomValidator(v)
 		}
 	})
+}
+
+func GetGlobalGin() *gin.Engine {
+	return globalGin
 }
