@@ -16,6 +16,7 @@ func Authentication() gin.HandlerFunc {
 		//	Success:      false,
 		//	Data:         nil,
 		//}
+
 		tokenString := c.Request.Header.Get("token")
 		if tokenString == "" {
 			//c.JSON(http.StatusUnauthorized, gin.H{"message": "未登录"})
@@ -37,6 +38,7 @@ func Authentication() gin.HandlerFunc {
 		// 将用户名存入上下文
 		c.Set("username", claims["username"])
 		c.Set("logged", true)
+		c.Set("token", tokenString)
 		c.Next()
 	}
 }

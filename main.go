@@ -19,6 +19,7 @@ func main() {
 	)
 	api.GetOpenApi().RegisterHandlers(
 		handler.NewArticleHandler(),
+		handler.NewAuthHandler(),
 	)
 	//router := gin.Default()
 	//

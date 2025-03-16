@@ -60,7 +60,6 @@ func (h *BasicHandler) ResponseHandle(c *gin.Context, data interface{}, e error)
 		rsp.ErrorCode = "404"
 		rsp.ErrorMessage = e.Error()
 		rsp.Success = false
-		rsp.Data = nil
 	}
 	log.Default().Printf("Response info: %s", rsp)
 	return rsp

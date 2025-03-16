@@ -12,3 +12,8 @@ type Article struct {
 	CreatedAt time.Time // 创建时间（GORM会自动赋值）
 	UpdatedAt time.Time // 修改时间（GORM会自动赋值）
 }
+type User struct {
+	ID       uint   `gorm:"primaryKey"`
+	Username string `gorm:"size:255;not null"`
+	Password string `gorm:"size:255;not null"`
+}

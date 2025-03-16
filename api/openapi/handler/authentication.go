@@ -31,3 +31,13 @@ func (h *AuthHandler) Login(ctx *gin.Context) {
 	res, err := h.service.Login(ctx, req)
 	h.Response(ctx, res, err)
 }
+
+//func (h *AuthHandler) Register(ctx *gin.Context) {
+//	req := &arg.RegisterRequest{}
+//	if ae := h.ParamBind(ctx, req); ae != nil {
+//		h.Response(ctx, nil, ae)
+//		return
+//	}
+//	res, err := h.service.Register(ctx, req)
+//	h.Response(ctx, res, err)
+//}
