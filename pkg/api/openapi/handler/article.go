@@ -1,10 +1,10 @@
 package handler
 
 import (
-	"LittleLittleWeb/api"
-	"LittleLittleWeb/api/base"
-	"LittleLittleWeb/api/openapi/arg"
-	"LittleLittleWeb/service"
+	"LittleLittleWeb/pkg/api"
+	"LittleLittleWeb/pkg/api/base"
+	"LittleLittleWeb/pkg/api/openapi/arg"
+	"LittleLittleWeb/pkg/service"
 	"github.com/gin-gonic/gin"
 )
 
@@ -20,7 +20,8 @@ func NewArticleHandler() *ArticleHandler {
 	}
 }
 func (h *ArticleHandler) RegisterRoute(router *api.ApiRouter) {
-	router.POST("/article", h.CreateArticle)
+	router.POST("/createArticle", h.CreateArticle)
+	router.GET("/articles", h.GetAllArticles)
 }
 func (h *ArticleHandler) CreateArticle(ctx *gin.Context) {
 	req := &arg.ArticleRequest{}
@@ -29,5 +30,9 @@ func (h *ArticleHandler) CreateArticle(ctx *gin.Context) {
 		return
 	}
 	res, err := h.service.CreateArticle(ctx, req)
+	h.Response(ctx, res, err)
+}
+func (h *ArticleHandler) GetAllArticles(ctx *gin.Context) {
+	res, err := h.service.GetAllArticles(ctx)
 	h.Response(ctx, res, err)
 }

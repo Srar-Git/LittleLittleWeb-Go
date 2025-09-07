@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>用户主页：{{ .User.Username }}</title>
+    <!-- 指向 nginx 下的 CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="headerbg">
+    <header>
+        <div class="header-container">
+            <!-- 左侧部分：Logo + 导航 -->
+            <div class="left-section">
+                <div class="logo" href="/index.html">
+                    <img src="/pic/L.png" alt="Logo">
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="/index.html">首页</a></li>
+                        <li><b href="#">文章</b></li>
+                        <li><a href="#">相册</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- 右侧部分：GitHub + 登录 -->
+            <div class="right-section">
+                <a>欢迎你，{{ .User.Username }}</a>
+            </div>
+        </div>
+
+    </header>
+</div>
+<h1>欢迎，{{ .Username }}</h1>
+<p>这是你的个人主页。</p>
+
+<!-- 也可以引用 JS -->
+<script src="/scripts/app.js"></script>
+</body>
+</html>

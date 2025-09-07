@@ -1,7 +1,8 @@
 package service
 
 import (
-	"LittleLittleWeb/api/openapi/arg"
+	"LittleLittleWeb/pkg/api/openapi/arg"
+	"LittleLittleWeb/pkg/database/ops"
 	"context"
 	"encoding/json"
 	"errors"
@@ -25,4 +26,11 @@ func (s *ArticleService) CreateArticle(ctx context.Context, article *arg.Article
 	}
 
 	return data, nil
+}
+func (s *ArticleService) GetAllArticles(ctx context.Context) (interface{}, error) {
+	articles, err := ops.GetAllArticlesOrderByCreateTime()
+	if err != nil {
+		return nil, errors.New("all articles get wrong")
+	}
+	return articles, nil
 }

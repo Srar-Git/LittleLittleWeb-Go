@@ -16,6 +16,7 @@ import (
 type BasicHandler struct{}
 
 func (h *BasicHandler) BindCustomURL(c *gin.Context, param interface{}) error {
+	println("url: ", c.Request.URL)
 	customValues := ParseCustomURL(c.Request.URL)
 	b, _ := json.Marshal(&customValues)
 	e := json.Unmarshal(b, param)
@@ -81,6 +82,10 @@ func (h *BasicHandler) Response(c *gin.Context, data interface{}, e error) {
 	//jsonRsp, _ := json.Marshal(rsp)
 
 	c.JSON(http.StatusOK, rsp)
+	//c.String(http.StatusOK, string(jsonRsp))
+}
+func (h *BasicHandler) ResponseHtml(c *gin.Context, rsp *ResponseHtmlData) {
+	c.HTML(http.StatusOK, rsp.Template, rsp.Data)
 	//c.String(http.StatusOK, string(jsonRsp))
 }
 

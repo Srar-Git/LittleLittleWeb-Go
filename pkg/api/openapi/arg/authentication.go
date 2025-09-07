@@ -1,6 +1,6 @@
 package arg
 
-import "LittleLittleWeb/api/base"
+import "LittleLittleWeb/pkg/database"
 
 type LoginRequest struct {
 	Token    string `schema:"token"`
@@ -12,10 +12,9 @@ type RegisterRequest struct {
 	Password string `schema:"password" binding:"required"`
 }
 type LoginResponse struct {
-	base.ResponseData
-	Token string `schema:"token"`
+	Token    string         `schema:"token"`
+	UserInfo *database.User `schema:"userInfo"`
 }
 type RegisterResponse struct {
-	base.ResponseData
 	Token string `schema:"token"`
 }

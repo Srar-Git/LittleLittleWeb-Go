@@ -1,10 +1,10 @@
 package handler
 
 import (
-	"LittleLittleWeb/api"
-	"LittleLittleWeb/api/base"
-	"LittleLittleWeb/api/openapi/arg"
-	"LittleLittleWeb/service"
+	"LittleLittleWeb/pkg/api"
+	"LittleLittleWeb/pkg/api/base"
+	"LittleLittleWeb/pkg/api/openapi/arg"
+	"LittleLittleWeb/pkg/service"
 	"github.com/gin-gonic/gin"
 )
 
@@ -21,6 +21,7 @@ func NewAuthHandler() *AuthHandler {
 }
 func (h *AuthHandler) RegisterRoute(router *api.ApiRouter) {
 	router.POST("/login", h.Login)
+	router.POST("/loginByToken", h.LoginByToken)
 }
 func (h *AuthHandler) Login(ctx *gin.Context) {
 	req := &arg.LoginRequest{}
@@ -29,6 +30,10 @@ func (h *AuthHandler) Login(ctx *gin.Context) {
 		return
 	}
 	res, err := h.service.Login(ctx, req)
+	h.Response(ctx, res, err)
+}
+func (h *AuthHandler) LoginByToken(ctx *gin.Context) {
+	res, err := h.service.LoginByToken(ctx)
 	h.Response(ctx, res, err)
 }
 

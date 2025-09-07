@@ -1,7 +1,7 @@
 package database
 
 import (
-	"LittleLittleWeb/common/config"
+	"LittleLittleWeb/pkg/common/config"
 	"go.uber.org/zap"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
@@ -21,6 +21,7 @@ func initDbTables() {
 	err := d.AutoMigrate(
 		&Article{},
 		&User{},
+		&Category{},
 	)
 	if err != nil {
 		log.Fatal("Can not register mysql tables", zap.Any("err", err))
@@ -75,8 +76,8 @@ func QueryFind(condition interface{}, results interface{}) *Result {
 	return &Result{Error: res.Error, RowsAffected: res.RowsAffected}
 }
 
-func QueryAll(condition interface{}, results interface{}) *Result {
-	res := db.Model(condition).Where(condition).Find(results)
+func QueryAll(condition interface{}, results interface{}, order string) *Result {
+	res := db.Model(condition).Where(condition).Order(order).Find(results)
 	return &Result{Error: res.Error, RowsAffected: res.RowsAffected}
 }
 
@@ -85,7 +86,7 @@ func QueryAllDistinct(condition interface{}, results interface{}, distinct strin
 	return &Result{Error: res.Error, RowsAffected: res.RowsAffected}
 }
 
-func QueryByID(cond interface{}, results interface{}, id string) *Result {
+func QueryByID(cond interface{}, results interface{}, id uint) *Result {
 	res := db.Model(cond).Where(cond).Where("id = ?", id).Take(results)
 	return &Result{Error: res.Error, RowsAffected: res.RowsAffected}
 }

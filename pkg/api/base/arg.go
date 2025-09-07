@@ -6,6 +6,10 @@ type ResponseData struct {
 	Success      bool        `json:"success"`
 	Data         interface{} `json:"data"`
 }
+type ResponseHtmlData struct {
+	Template string
+	Data     interface{}
+}
 
 type PagingRequest struct {
 	PageNumber int

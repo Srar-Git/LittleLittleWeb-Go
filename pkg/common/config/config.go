@@ -1,7 +1,7 @@
 package config
 
 import (
-	"LittleLittleWeb/common"
+	"LittleLittleWeb/pkg/common"
 	"gopkg.in/yaml.v3"
 	"log"
 	"os"
